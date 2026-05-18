@@ -1,0 +1,158 @@
+.r-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--r-modal-z-index, 1000);
+  animation: r-modal-fade-in 0.2s ease;
+}
+
+.r-modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.r-modal-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  outline: none;
+  padding: 24px;
+
+  &.is-centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.r-modal {
+  position: relative;
+  margin: 0 auto;
+  width: var(--r-modal-width, 520px);
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 20px 25px -5px rgba(15, 23, 42, 0.1),
+    0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+  animation: r-modal-zoom-in 0.2s ease;
+}
+
+.r-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.r-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+.r-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+}
+
+.r-modal-body {
+  padding: 20px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow: auto;
+  flex: 1;
+}
+
+.r-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.r-modal-btn {
+  min-width: 72px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+.r-modal-btn--default {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+
+  &:hover:not(:disabled) {
+    border-color: #94a3b8;
+    color: #0f172a;
+  }
+}
+
+.r-modal-btn--primary {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+}
+
+@keyframes r-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes r-modal-zoom-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
